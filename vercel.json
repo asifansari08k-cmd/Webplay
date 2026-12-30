@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "skipMiddlewareRequestBody": true,
   "buildCommand": "mkdir -p _public && printf 'ok' > _public/_health.txt",
   "outputDirectory": "_public",
   "proxy": {

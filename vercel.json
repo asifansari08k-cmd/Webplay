@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://example.com/$1"
+      "destination": "https://never-nerve-herb-bias.trycloudflare.com/$1"
     }
   ]
 }

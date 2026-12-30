@@ -6,6 +6,7 @@ on:
     branches: [ main ]
     paths-ignore:
       - 'vercel.json'
+      - 'tunnel.json'
 
 permissions:
   actions: write

@@ -8,7 +8,7 @@ let cachedUrl = "";
 let cachedAt = 0;
 const CACHE_TTL_MS = 5000;
 
-async function getLiveTunnelUrl() {
+async function getLiveBackend() {
   const now = Date.now();
   if (cachedUrl && now - cachedAt < CACHE_TTL_MS) {
     return cachedUrl;
@@ -37,11 +37,11 @@ async function getLiveTunnelUrl() {
 }
 
 export default async function proxy(request) {
-  const backend = await getLiveTunnelUrl();
+  const backend = await getLiveBackend();
 
   if (!backend) {
     return new Response(
-      `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="5"><title>Starting...</title></head><body style="background:#0d0d12;color:#fff;font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0"><div style="text-align:center"><h2>Zubi Server Starting...</h2><p>Auto-retrying in 5 seconds.</p></div></body></html>`,
+      `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="5"><title>Starting...</title></head><body style="background:#0d0d12;color:#fff;font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0"><div style="text-align:center"><h2>Zubi Server Connecting...</h2><p>Auto-retrying in 5 seconds.</p></div></body></html>`,
       {
         status: 503,
         headers: {

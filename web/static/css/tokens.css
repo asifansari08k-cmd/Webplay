@@ -1,0 +1,108 @@
+/* Hallmark · v2.0.0 · custom · genre: editorial · tone: warm-cinema-tactile · job: watch-and-play */
+/* Critique: warm ivory paper + deep espresso ink + cinema crimson (light) and midnight theater + luminous rose (dim); WCAG >= 4.5:1; zero literal colors or font-family outside tokens.css */
+
+:root {
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Surfaces — Warm Ivory Cinema Paper */
+  --bg: #FAF6F1;
+  --surface: #FFFFFF;
+  --surface-muted: #F2EBE3;
+  --surface-tint: #F8EEF1;
+  --stage-bg: #110E10;
+  --stage-ink: #F5EFEA;
+  --overlay-scrim: rgba(20, 14, 17, 0.72);
+
+  /* Borders */
+  --border: #E5DBD1;
+  --border-strong: #CEBEB0;
+
+  /* Ink — High Contrast Espresso */
+  --text: #1E1719;
+  --text-2: #5A4A4F;
+  --text-3: #736268;
+  --on-accent: #FFFFFF;
+
+  /* Accent — Cinema Rose Crimson (6.1:1 on white) */
+  --accent: #B8325A;
+  --accent-hover: #9B2449;
+  --accent-soft: #FBECEF;
+  --accent-border: #E8B8C6;
+
+  /* Semantic Status */
+  --ok: #236B4E;
+  --ok-soft: #E8F5EF;
+  --warn: #9A5B13;
+  --warn-soft: #FDF3E7;
+  --danger: #B42C3D;
+  --danger-soft: #FDECEE;
+
+  /* Board & Game Accents */
+  --board-light: #F3E9DD;
+  --board-dark: #C8A98E;
+  --board-select: #E8C547;
+  --board-move: #2E8B67;
+  --board-check: #C83E4D;
+  --c4-frame: #254D7A;
+  --c4-p1: #D1495B;
+  --c4-p2: #E5A93B;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(30, 23, 25, 0.06);
+  --shadow-md: 0 12px 32px rgba(30, 23, 25, 0.09);
+  --shadow-lg: 0 24px 56px rgba(30, 23, 25, 0.16);
+
+  /* Layout & Radius Invariants */
+  --container-max: 1160px;
+  --gap-grid: 20px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}
+
+body.dim-mode {
+  /* Surfaces — Velvety Midnight Theater */
+  --bg: #131012;
+  --surface: #1D181B;
+  --surface-muted: #262024;
+  --surface-tint: #2E2127;
+  --stage-bg: #0A0809;
+  --stage-ink: #F5EFEA;
+  --overlay-scrim: rgba(8, 6, 7, 0.84);
+
+  /* Borders */
+  --border: #332A2F;
+  --border-strong: #4B3D44;
+
+  /* Ink */
+  --text: #F5EFEA;
+  --text-2: #BEB0B5;
+  --text-3: #96878D;
+  --on-accent: #180C10;
+
+  /* Accent — Luminous Cinema Rose (6.4:1 on #1D181B) */
+  --accent: #F26B93;
+  --accent-hover: #FF86A9;
+  --accent-soft: #362028;
+  --accent-border: #6E394B;
+
+  /* Semantic Status */
+  --ok: #5FD1A4;
+  --ok-soft: #1B332A;
+  --warn: #F0B45B;
+  --warn-soft: #342818;
+  --danger: #F27280;
+  --danger-soft: #381E23;
+
+  /* Board & Game Accents */
+  --board-light: #DFD2C3;
+  --board-dark: #8C6E58;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.62);
+}

@@ -1,0 +1,433 @@
+/* Zubi Home — Editorial Watch Party Layout */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 40px;
+  align-items: center;
+  padding: 52px 0 44px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-copy h1 {
+  font-size: clamp(40px, 5vw, 60px);
+  margin-bottom: 16px;
+}
+
+.hero-copy p {
+  font-size: 18px;
+  max-width: 46ch;
+  margin-bottom: 26px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.hero-buddies {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.buddy-stack {
+  display: flex;
+  align-items: center;
+}
+
+.buddy-mini {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  border: 2px solid var(--bg);
+  margin-left: -8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.buddy-mini:first-child {
+  margin-left: 0;
+}
+
+/* Signature Cinema Ticket / Screening Preview Panel */
+.hero-stage {
+  background-color: var(--stage-bg);
+  color: var(--stage-ink);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--stage-ink);
+  opacity: 0.82;
+}
+
+.stage-screen {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-tint);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.stage-play-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+}
+
+.stage-caption {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--text);
+}
+
+.stage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--stage-ink);
+  opacity: 0.85;
+}
+
+/* Page Sections */
+.section-block {
+  padding: 44px 0 0;
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.sec-title {
+  font-size: 28px;
+}
+
+/* Upload / Import Panel */
+.panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.seg-tabs {
+  display: inline-flex;
+  background-color: var(--surface-muted);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+
+.seg-btn {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: transparent;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.seg-btn.active {
+  background-color: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 36px 20px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.dz-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dz-sub {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+#fileInput {
+  display: none;
+}
+
+.url-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+.prog-box {
+  display: none;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-muted);
+}
+
+.prog-box.show {
+  display: block;
+}
+
+.prog-top,
+.prog-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.prog-top {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.prog-sub {
+  color: var(--text-2);
+  margin-top: 8px;
+}
+
+.prog-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--border);
+  overflow: hidden;
+}
+
+.prog-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--accent);
+  border-radius: var(--radius-pill);
+}
+
+.note-row {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+/* Rooms Grid */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-grid);
+}
+
+.room-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.room-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.room-art {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.room-status-pill,
+.audio-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  background-color: var(--ok-soft);
+  color: var(--ok);
+}
+
+.audio-pill {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.room-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.room-sub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.room-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.room-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.empty-card {
+  grid-column: 1 / -1;
+  background-color: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--text-2);
+}
+
+/* Quick Games Strip */
+.games-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gap-grid);
+}
+
+.game-tile {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+}
+
+.game-tile:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.game-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-muted);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.game-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.game-tag {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 36px 0 32px;
+  }
+  .rooms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .games-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .rooms-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .games-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .url-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

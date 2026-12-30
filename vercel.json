@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "https://glass-championships-miller-sustained.trycloudflare.com/$1"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+pyrofork
+tgcrypto
+aiohttp
+uvloop; sys_platform != 'win32'

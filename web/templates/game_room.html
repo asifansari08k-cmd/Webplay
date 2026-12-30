@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>__GAME_TITLE__ — Zubi Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/css/tokens.css" />
+<link rel="stylesheet" href="/static/css/base.css" />
+<link rel="stylesheet" href="/static/css/components.css" />
+<link rel="stylesheet" href="/static/css/player.css" />
+<link rel="stylesheet" href="/static/css/game_room.css" />
+</head>
+<body data-game-id="__GAME_ID__" data-game-type="__GAME_TYPE__">
+  <div id="joinOverlay" class="overlay">
+    <div class="join-card">
+      <h2>__GAME_TITLE__</h2>
+      <p>Pick your avatar and enter your name to claim a seat at the table.</p>
+      <div class="pick-grid" id="buddyPicker"></div>
+      <input id="nameInput" type="text" maxlength="18" placeholder="Your name" />
+      <button id="joinBtn" class="primary" type="button">Join table</button>
+    </div>
+  </div>
+
+  <header class="game-header">
+    <div class="h-left">
+      <a href="/games" class="back-btn" aria-label="Back to Games Lobby">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </a>
+      <span class="g-title">__GAME_TITLE__</span>
+      <span class="room-pill">Room __GAME_ID__</span>
+      <span id="turnText" class="turn-pill">Waiting...</span>
+    </div>
+    <div class="h-right">
+      <span id="seatBadge" class="room-pill">Joining...</span>
+      <button id="sfxBtn" type="button">Sound On</button>
+      <button id="dimBtn" type="button" aria-pressed="false">Theater</button>
+      <button id="copyBtn" type="button">Invite</button>
+      <button id="resetBtn" class="primary" type="button">Rematch</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <section class="stage-col">
+      <div class="board-card">
+        <div id="floatLayer" class="float-layer"></div>
+        <div id="boardStage" class="board-stage"></div>
+      </div>
+
+      <div class="sticker-dock-wrap">
+        <div class="sticker-dock" id="stickerDock"></div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div id="playersBox" class="buddies-row"></div>
+      <div id="chatLog" class="chat-log"></div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" maxlength="200" placeholder="Type a message..." autocomplete="off" />
+        <button type="submit" class="primary">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="/static/js/theme.js"></script>
+  <script src="/static/js/game_sfx.js"></script>
+  <script src="/static/js/game_core.js"></script>
+  <script src="/static/js/games/tictactoe.js"></script>
+  <script src="/static/js/games/connect4.js"></script>
+  <script src="/static/js/games/snakes.js"></script>
+  <script src="/static/js/games/ludo.js"></script>
+  <script src="/static/js/games/chess.js"></script>
+  <script src="/static/js/games/carrom.js"></script>
+  <script src="/static/js/game_boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+/* Zubi Games Arcade Lobby */
+.lobby-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 32px;
+  align-items: end;
+  padding: 48px 0 36px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lobby-hero h1 {
+  font-size: clamp(38px, 4.6vw, 54px);
+  margin-bottom: 12px;
+}
+
+.lobby-hero p {
+  font-size: 17px;
+  max-width: 44ch;
+}
+
+.join-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.join-box label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.join-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.catalog {
+  padding-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-grid);
+}
+
+.g-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.g-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.g-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.g-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.g-badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  background-color: var(--surface-muted);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.g-card h3 {
+  font-size: 23px;
+}
+
+.g-card p {
+  font-size: 15px;
+  flex: 1;
+}
+
+.active-section {
+  padding-top: 44px;
+}
+
+.active-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-grid);
+}
+
+.active-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ac-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ac-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.ac-pill {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ok);
+  background-color: var(--ok-soft);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.ac-sub,
+.ac-names {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.ac-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 32px;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-2);
+}
+
+@media (max-width: 960px) {
+  .lobby-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .catalog,
+  .active-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .catalog,
+  .active-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

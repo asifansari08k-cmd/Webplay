@@ -1,5 +1,5 @@
 {
-  "name": "zubi-live-proxy",
+  "name": "zubi-vercel-action-bridge",
   "private": true,
   "type": "module",
   "dependencies": {

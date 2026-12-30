@@ -1,8 +1,9 @@
-"""Cloudflared quick-tunnel manager and automatic GitHub tunnel.json updater."""
+"""Zero-Cloudflare SSH bridge (localhost.run) -> GitHub tunnel.json -> Vercel Proxy."""
 import asyncio
 import base64
 import html
 import json
+import os
 import re
 import shutil
 import time
@@ -13,9 +14,12 @@ import aiohttp
 from zubi import config
 from zubi.config import GH_REF, GH_REPO, GH_TOKEN, SERVER_PORT
 
+ANSI_RE = re.compile(r"\x1b\[[0-9;]*[a-zA-Z]")
+LHR_URL_RE = re.compile(r"https://[a-zA-Z0-9-]+\.lhr\.life")
 
-async def wait_for_tunnel_ready(url: str, timeout: float = 30.0) -> bool:
-    """Wait until the trycloudflare.com DNS resolves and responds."""
+
+async def wait_for_bridge_ready(url: str, timeout: float = 25.0) -> bool:
+    """Wait until the SSH bridge responds before updating tunnel.json."""
     deadline = asyncio.get_running_loop().time() + timeout
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=5)) as session:
         while asyncio.get_running_loop().time() < deadline:
@@ -30,9 +34,9 @@ async def wait_for_tunnel_ready(url: str, timeout: float = 30.0) -> bool:
 
 
 # ================= AUTO UPDATE TUNNEL.JSON ON GITHUB =================
-async def push_vercel_rewrite(new_tunnel_url: str) -> bool:
-    if not GH_TOKEN or not GH_REPO or not new_tunnel_url.startswith("https://"):
-        print("[TUNNEL] Skipped tunnel.json update: missing GH_TOKEN or GH_REPO")
+async def push_vercel_rewrite(new_bridge_url: str) -> bool:
+    if not GH_TOKEN or not GH_REPO or not new_bridge_url.startswith("https://"):
+        print("[VERCEL] Skipped tunnel.json update: missing GH_TOKEN or GH_REPO")
         return False
 
     branch = GH_REF or "main"
@@ -43,7 +47,7 @@ async def push_vercel_rewrite(new_tunnel_url: str) -> bool:
         "X-GitHub-Api-Version": "2022-11-28",
     }
     data_obj = {
-        "url": new_tunnel_url.rstrip("/"),
+        "url": new_bridge_url.rstrip("/"),
         "updated_at": int(time.time()),
     }
     encoded = base64.b64encode((json.dumps(data_obj, indent=2) + "\n").encode()).decode("ascii")
@@ -56,7 +60,7 @@ async def push_vercel_rewrite(new_tunnel_url: str) -> bool:
                     sha = (await resp.json()).get("sha")
 
             payload = {
-                "message": "Update live Zubi tunnel URL",
+                "message": "Update live Zubi Actions-Vercel bridge",
                 "content": encoded,
                 "branch": branch,
             }
@@ -65,7 +69,7 @@ async def push_vercel_rewrite(new_tunnel_url: str) -> bool:
 
             async with session.put(api_url, headers=headers, json=payload) as resp:
                 if resp.status in (200, 201):
-                    print(f"[VERCEL] tunnel.json updated -> {new_tunnel_url}")
+                    print(f"[VERCEL] Connected Actions -> Vercel via {new_bridge_url}")
                     return True
                 err = await resp.text()
                 print(f"[VERCEL] tunnel.json update failed ({resp.status}): {err[:200]}")
@@ -75,46 +79,54 @@ async def push_vercel_rewrite(new_tunnel_url: str) -> bool:
         return False
 
 
-# ================= CLOUDFLARE TUNNEL =================
+# ================= SSH BRIDGE MANAGER =================
 async def start_tunnel_manager():
-    if not shutil.which("cloudflared"):
-        print("[TUNNEL] cloudflared not found")
+    if not shutil.which("ssh"):
+        print("[BRIDGE] ssh binary not found")
         return
+
+    vercel_url = os.getenv("PUBLIC_URL", "https://webplay-three.vercel.app").strip().rstrip("/")
+    if vercel_url and hasattr(config, "PUBLIC_URL"):
+        config.PUBLIC_URL = vercel_url
 
     ready_event = asyncio.Event()
 
-    async def _run_tunnel():
+    async def _run_bridge():
         while not config.stop_event.is_set():
             proc = await asyncio.create_subprocess_exec(
-                "cloudflared",
-                "tunnel",
-                "--no-autoupdate",
-                "--protocol",
-                "http2",
-                "--url",
-                f"http://127.0.0.1:{SERVER_PORT}",
-                stdout=asyncio.subprocess.DEVNULL,
-                stderr=asyncio.subprocess.PIPE,
+                "ssh",
+                "-o", "StrictHostKeyChecking=no",
+                "-o", "UserKnownHostsFile=/dev/null",
+                "-o", "ServerAliveInterval=30",
+                "-o", "ServerAliveCountMax=3",
+                "-o", "ConnectTimeout=15",
+                "-o", "LogLevel=ERROR",
+                "-o", "AddressFamily=inet",
+                "-T",
+                "-R", f"80:127.0.0.1:{SERVER_PORT}",
+                "nokey@localhost.run",
+                stdin=asyncio.subprocess.DEVNULL,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.STDOUT,
             )
             config.tunnel_proc = proc
-            assert proc.stderr is not None
+            assert proc.stdout is not None
             try:
                 while True:
-                    line = await proc.stderr.readline()
+                    line = await proc.stdout.readline()
                     if not line:
                         break
-                    text = line.decode("utf-8", errors="ignore").strip()
-                    m = re.search(r"https://[a-zA-Z0-9-]+\.trycloudflare\.com", text)
+                    raw_text = line.decode("utf-8", errors="ignore").strip()
+                    text = ANSI_RE.sub("", raw_text)
+                    m = LHR_URL_RE.search(text)
                     if m:
                         new_url = m.group(0)
                         if new_url != config.tunnel_url:
                             was_existing = bool(config.tunnel_url)
                             config.tunnel_url = new_url
-                            print(f"[TUNNEL] Zubi Backend: {config.tunnel_url}")
+                            print(f"[BRIDGE] Live Actions Backend: {config.tunnel_url}")
 
-                            if not await wait_for_tunnel_ready(config.tunnel_url):
-                                print("[TUNNEL] DNS still propagating, updating tunnel.json now")
-
+                            await wait_for_bridge_ready(config.tunnel_url)
                             await push_vercel_rewrite(config.tunnel_url)
 
                             owner_id = getattr(config, "OWNER_ID", None)
@@ -123,7 +135,7 @@ async def start_tunnel_manager():
                                 with suppress(Exception):
                                     await bot_client.send_message(
                                         owner_id,
-                                        f"<b>🔄 ᴛᴜɴɴᴇʟ ʀᴇᴄᴏɴɴᴇᴄᴛᴇᴅ</b>\n<blockquote><code>{html.escape(config.tunnel_url)}</code>\n<code>Live route auto-switched (5s)</code></blockquote>",
+                                        f"<b>🔄 ᴠᴇʀᴄᴇʟ ʙʀɪᴅɢᴇ ʀᴇᴄᴏɴɴᴇᴄᴛᴇᴅ</b>\n<blockquote><code>{html.escape(vercel_url or config.tunnel_url)}</code>\n<code>Live route switched in 5s</code></blockquote>",
                                     )
                         ready_event.set()
             except asyncio.CancelledError:
@@ -136,6 +148,6 @@ async def start_tunnel_manager():
             if not config.stop_event.is_set():
                 await asyncio.sleep(3)
 
-    config.tunnel_task = asyncio.create_task(_run_tunnel())
+    config.tunnel_task = asyncio.create_task(_run_bridge())
     with suppress(asyncio.TimeoutError):
-        await asyncio.wait_for(ready_event.wait(), timeout=30)
+        await asyncio.wait_for(ready_event.wait(), timeout=25)

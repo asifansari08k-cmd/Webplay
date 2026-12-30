@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://glass-championships-miller-sustained.trycloudflare.com/$1"
+      "destination": "https://applications-until-millennium-evident.trycloudflare.com/$1"
     }
   ]
 }

@@ -1,8 +1,9 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "https://soundtrack-hamilton-call-write.trycloudflare.com/$1"
-    }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "mkdir -p _public && printf 'ok' > _public/_health.txt",
+  "outputDirectory": "_public",
+  "proxy": {
+    "entrypoint": "proxy.js"
+  }
 }

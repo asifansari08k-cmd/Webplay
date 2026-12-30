@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://never-nerve-herb-bias.trycloudflare.com/$1"
+      "destination": "https://compiled-battle-reflects-bearing.trycloudflare.com/$1"
     }
   ]
 }

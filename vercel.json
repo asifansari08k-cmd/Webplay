@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://compiled-battle-reflects-bearing.trycloudflare.com/$1"
+      "destination": "https://cities-exotic-circuit-focusing.trycloudflare.com/$1"
     }
   ]
 }

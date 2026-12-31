@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://cities-exotic-circuit-focusing.trycloudflare.com/$1"
+      "destination": "https://reaction-geneva-pathology-sentence.trycloudflare.com/$1"
     }
   ]
 }

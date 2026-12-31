@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://reaction-geneva-pathology-sentence.trycloudflare.com/$1"
+      "destination": "https://buyers-helen-removed-facilitate.trycloudflare.com/$1"
     }
   ]
 }

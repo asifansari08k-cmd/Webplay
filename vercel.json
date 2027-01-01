@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://serum-oriented-costa-damages.trycloudflare.com/$1"
+      "destination": "https://municipal-causes-cindy-hughes.trycloudflare.com/$1"
     }
   ]
 }

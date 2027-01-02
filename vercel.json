@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://crown-affiliated-performances-remarkable.trycloudflare.com/$1"
+      "destination": "https://programmers-savings-tom-talking.trycloudflare.com/$1"
     }
   ]
 }

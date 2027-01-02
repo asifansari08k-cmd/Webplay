@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://municipal-causes-cindy-hughes.trycloudflare.com/$1"
+      "destination": "https://crown-affiliated-performances-remarkable.trycloudflare.com/$1"
     }
   ]
 }
